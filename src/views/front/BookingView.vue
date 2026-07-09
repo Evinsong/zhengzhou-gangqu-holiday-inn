@@ -293,10 +293,10 @@ function submitDiningBooking() {
 </script>
 
 <style scoped>
-.page { padding-top: 64px; }
+.page { padding-top: 0; }
 .page-hero {
   position: relative;
-  height: 320px;
+  height: 380px;
   display: flex;
   align-items: center;
   overflow: hidden;

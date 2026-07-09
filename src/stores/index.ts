@@ -7,7 +7,8 @@ import {
   mockEvents,
   mockUsers,
   mockOrders,
-  mockNews
+  mockNews,
+  mockFoodOrders
 } from '../data/mock'
 
 function loadFromStorage<T>(key: string, fallback: T): T {
@@ -31,6 +32,7 @@ export const useHotelStore = defineStore('hotel', () => {
   const users = ref(loadFromStorage('hotel_users', mockUsers))
   const orders = ref(loadFromStorage('hotel_orders', mockOrders))
   const news = ref(loadFromStorage('hotel_news', mockNews))
+  const foodOrders = ref(loadFromStorage('hotel_foodOrders', mockFoodOrders))
 
   // Auth state
   const currentUser = ref<{ id: number; name: string; phone: string; email: string; role: string } | null>(
@@ -47,6 +49,9 @@ export const useHotelStore = defineStore('hotel', () => {
   const todayOrders = computed(() => orders.value.filter(o => o.status === '待确认').length)
   const todayCheckin = computed(() => orders.value.filter(o => o.status === '已确认').length)
   const totalRevenue = computed(() => orders.value.reduce((sum, o) => sum + o.amount, 0))
+  const pendingFoodOrders = computed(() => foodOrders.value.filter(o => o.status === '待接单').length)
+  const cookingFoodOrders = computed(() => foodOrders.value.filter(o => o.status === '制作中').length)
+  const todayFoodRevenue = computed(() => foodOrders.value.filter(o => o.status !== '已取消').reduce((sum, o) => sum + o.totalPrice, 0))
 
   function sync() {
     saveToStorage('hotel_outlets', outlets.value)
@@ -56,6 +61,7 @@ export const useHotelStore = defineStore('hotel', () => {
     saveToStorage('hotel_users', users.value)
     saveToStorage('hotel_orders', orders.value)
     saveToStorage('hotel_news', news.value)
+    saveToStorage('hotel_foodOrders', foodOrders.value)
   }
 
   function addRoom(room: any) {
@@ -143,6 +149,33 @@ export const useHotelStore = defineStore('hotel', () => {
     sync()
   }
 
+  // Food order actions
+  function addFoodOrder(order: any) {
+    const now = new Date()
+    const pad = (n: number) => String(n).padStart(2, '0')
+    const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`
+    const seq = String(foodOrders.value.length + 1).padStart(3, '0')
+    foodOrders.value.unshift({
+      ...order,
+      id: Date.now(),
+      orderNo: `FO${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${seq}`,
+      status: '待接单',
+      createTime: timeStr
+    })
+    sync()
+  }
+  function updateFoodOrder(id: number, updates: any) {
+    const idx = foodOrders.value.findIndex(o => o.id === id)
+    if (idx !== -1) {
+      foodOrders.value[idx] = { ...foodOrders.value[idx], ...updates }
+      sync()
+    }
+  }
+  function deleteFoodOrder(id: number) {
+    foodOrders.value = foodOrders.value.filter(o => o.id !== id)
+    sync()
+  }
+
   // Auth actions
   function register(user: any) {
     const newUser = { ...user, id: Date.now(), role: '普通用户' }
@@ -178,16 +211,18 @@ export const useHotelStore = defineStore('hotel', () => {
   }
 
   return {
-    rooms, outlets, dishes, events, users, orders, news,
+    rooms, outlets, dishes, events, users, orders, news, foodOrders,
     currentUser, isAdminLoggedIn,
     roomCount, outletCount, dishCount, eventCount, userCount, orderCount,
     todayOrders, todayCheckin, totalRevenue,
+    pendingFoodOrders, cookingFoodOrders, todayFoodRevenue,
     addRoom, updateRoom, deleteRoom,
     addOutlet, updateOutlet, deleteOutlet,
     addDish, updateDish, deleteDish,
     addEvent, updateEvent, deleteEvent,
     addNews, updateNews, deleteNews,
     addOrder, updateOrder, deleteOrder,
+    addFoodOrder, updateFoodOrder, deleteFoodOrder,
     register, login, logout, adminLogin, adminLogout
   }
 })

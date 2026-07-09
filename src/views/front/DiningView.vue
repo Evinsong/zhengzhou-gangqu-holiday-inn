@@ -61,6 +61,17 @@
       </div>
     </section>
 
+    <!-- 点餐入口 -->
+    <section class="order-cta container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h3>在线点餐</h3>
+          <p>手机扫码即可点餐，下单后前台实时接收</p>
+        </div>
+        <router-link to="/order" class="order-btn">前往点餐 →</router-link>
+      </div>
+    </section>
+
     <LayoutFooter />
   </div>
 </template>
@@ -91,10 +102,10 @@ function handleOrder(dish: any) {
 </script>
 
 <style scoped>
-.page { padding-top: 64px; }
+.page { padding-top: 0; }
 .page-hero {
   position: relative;
-  height: 320px;
+  height: 380px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -236,8 +247,44 @@ function handleOrder(dish: any) {
 }
 .order-btn:hover { background: #1a3a5c; }
 
+/* Order CTA */
+.order-cta {
+  padding: 0 0 60px;
+}
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0f1f33;
+  border-radius: 16px;
+  padding: 32px 40px;
+  color: #fff;
+}
+.cta-text h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.cta-text p {
+  font-size: 14px;
+  opacity: 0.7;
+}
+.order-btn {
+  padding: 14px 32px;
+  background: #e63946;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: opacity 0.2s;
+}
+.order-btn:hover {
+  opacity: 0.85;
+}
+
 @media (max-width: 768px) {
   .outlet-tabs { grid-template-columns: 1fr; }
   .dishes-grid { grid-template-columns: 1fr; }
+  .cta-inner { flex-direction: column; gap: 20px; padding: 24px; text-align: center; }
 }
 </style>

@@ -14,7 +14,7 @@
 
     <section class="section container">
       <div class="rooms-list">
-        <div v-for="room in store.rooms" :key="room.id" class="room-detail-card">
+        <div v-for="room in store.rooms" :key="room.id" class="room-detail">
           <div class="room-gallery">
             <img :src="room.image" :alt="room.name" />
           </div>
@@ -65,11 +65,12 @@ const store = useHotelStore()
 
 <style scoped>
 .page {
-  padding-top: 64px;
+  padding-top: 0;
 }
 .page-hero {
   position: relative;
-  height: 320px;
+  height: 380px;
+  margin-top: 0;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -108,23 +109,21 @@ const store = useHotelStore()
   padding: 60px 0 80px;
 }
 
-.room-detail-card {
+.room-detail {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  margin-bottom: 32px;
-  transition: box-shadow 0.3s;
+  gap: 48px;
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid #eee;
 }
-.room-detail-card:hover {
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+.room-detail:last-child {
+  border-bottom: none;
 }
 .room-gallery {
   height: 360px;
   overflow: hidden;
+  border-radius: 12px;
 }
 .room-gallery img {
   width: 100%;
@@ -132,11 +131,11 @@ const store = useHotelStore()
   object-fit: cover;
   transition: transform 0.5s;
 }
-.room-detail-card:hover .room-gallery img {
+.room-detail:hover .room-gallery img {
   transform: scale(1.03);
 }
 .room-content {
-  padding: 36px 36px 36px 0;
+  padding: 8px 0;
   display: flex;
   flex-direction: column;
 }
@@ -218,11 +217,11 @@ const store = useHotelStore()
 }
 
 @media (max-width: 768px) {
-  .room-detail-card {
+  .room-detail {
     grid-template-columns: 1fr;
   }
   .room-content {
-    padding: 24px;
+    padding: 0;
   }
   .room-gallery {
     height: 240px;

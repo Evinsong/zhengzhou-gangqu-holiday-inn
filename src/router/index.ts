@@ -18,6 +18,11 @@ const routes = [
     component: () => import('../views/front/DiningView.vue')
   },
   {
+    path: '/order',
+    name: 'order',
+    component: () => import('../views/front/OrderingView.vue')
+  },
+  {
     path: '/events',
     name: 'events',
     component: () => import('../views/front/EventsView.vue')
@@ -59,6 +64,7 @@ const routes = [
       { path: 'users', name: 'admin-users', component: () => import('../views/admin/UserManage.vue') },
       { path: 'rooms', name: 'admin-rooms', component: () => import('../views/admin/RoomManage.vue') },
       { path: 'dining', name: 'admin-dining', component: () => import('../views/admin/DiningManage.vue') },
+      { path: 'cashier', name: 'admin-cashier', component: () => import('../views/admin/CashierView.vue') },
       { path: 'events', name: 'admin-events', component: () => import('../views/admin/EventManage.vue') },
       { path: 'content', name: 'admin-content', component: () => import('../views/admin/ContentManage.vue') }
     ]

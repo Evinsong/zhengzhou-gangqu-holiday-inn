@@ -73,6 +73,32 @@ onUnmounted(() => {
   background: transparent;
   transition: background 0.3s, box-shadow 0.3s;
 }
+/* When not scrolled (transparent header over dark hero), use light colors */
+.site-header:not(.is-scrolled) .logo,
+.site-header:not(.is-scrolled) .nav-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+.site-header:not(.is-scrolled) .logo-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.site-header:not(.is-scrolled) .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.site-header:not(.is-scrolled) .nav-link.active {
+  color: #fff;
+}
+.site-header:not(.is-scrolled) .mobile-toggle span {
+  background: #fff;
+}
+.site-header:not(.is-scrolled) .admin-link {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f1f33 !important;
+}
+.site-header:not(.is-scrolled) .admin-link:hover {
+  background: #fff;
+}
 .site-header.is-scrolled {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);

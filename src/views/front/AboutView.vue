@@ -124,15 +124,15 @@ const team = [
 </script>
 
 <style scoped>
-.page { padding-top: 64px; }
+.page { padding-top: 0; }
 .page-hero {
   position: relative;
-  height: 320px;
+  height: 380px;
   display: flex;
   align-items: center;
   overflow: hidden;
 }
-.page-hero.small { height: 260px; }
+.page-hero.small { height: 300px; }
 .page-hero-bg { position: absolute; inset: 0; }
 .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
 .page-hero-overlay { position: absolute; inset: 0; background: rgba(15, 31, 51, 0.7); }

@@ -60,3 +60,40 @@ export const mockNews = [
   { id: 2, title: '暑期特惠活动正式开启', date: '2026-07-01', category: '活动' },
   { id: 3, title: '新餐厅「悦味轩」盛大开业', date: '2026-06-15', category: '新闻' }
 ]
+
+export const mockFoodOrders = [
+  {
+    id: 20001,
+    orderNo: 'FO20260709001',
+    outletId: 1,
+    outletName: '悦味轩中餐厅',
+    customerName: '张三',
+    phone: '13800138001',
+    tableNo: 'A5',
+    items: [
+      { dishId: 1, name: '港式烧鹅', price: 128, qty: 1 },
+      { dishId: 3, name: '河南烩面', price: 38, qty: 2 }
+    ],
+    totalPrice: 204,
+    status: '待接单',
+    remark: '少辣',
+    createTime: '2026-07-09 12:05'
+  },
+  {
+    id: 20002,
+    orderNo: 'FO20260709002',
+    outletId: 2,
+    outletName: '西雅图西餐厅',
+    customerName: '李四',
+    phone: '13900139002',
+    tableNo: 'B3',
+    items: [
+      { dishId: 4, name: '黑椒牛柳', price: 168, qty: 1 },
+      { dishId: 5, name: '凯撒沙拉', price: 58, qty: 1 }
+    ],
+    totalPrice: 226,
+    status: '制作中',
+    remark: '',
+    createTime: '2026-07-09 12:10'
+  }
+]

@@ -55,6 +55,7 @@ const menuItems = [
   { name: '用户管理', path: '/admin/users', icon: '👤' },
   { name: '房型管理', path: '/admin/rooms', icon: '🏨' },
   { name: '餐饮管理', path: '/admin/dining', icon: '🍽️' },
+  { name: '收银前台', path: '/admin/cashier', icon: '🧾' },
   { name: '活动管理', path: '/admin/events', icon: '🎉' },
   { name: '内容管理', path: '/admin/content', icon: '📰' }
 ]

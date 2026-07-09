@@ -40,30 +40,21 @@
       <button class="carousel-arrow next" @click="nextSlide">&#8250;</button>
     </section>
 
-    <!-- Quick Services -->
-    <section class="quick-services">
+    <!-- Quick Nav -->
+    <section class="quick-nav">
       <div class="container">
-        <div class="services-grid">
-          <router-link to="/booking" class="service-card">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h18M3 10v10a1 1 0 001 1h16a1 1 0 001-1V10M3 10l2-6h14l2 6"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg>
-            </div>
-            <h3>客房预订</h3>
-            <p>多种房型任选，在线快速预订</p>
+        <div class="nav-links">
+          <router-link to="/booking" class="nav-link">
+            <span class="nav-text">立即预订</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </router-link>
-          <router-link to="/dining" class="service-card">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
-            </div>
-            <h3>餐饮服务</h3>
-            <p>中西美食荟萃，品味地道佳肴</p>
+          <router-link to="/dining" class="nav-link">
+            <span class="nav-text">探索美食</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </router-link>
-          <router-link to="/events" class="service-card">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            </div>
-            <h3>活动中心</h3>
-            <p>精彩活动不断，丰富您的行程</p>
+          <router-link to="/events" class="nav-link">
+            <span class="nav-text">近期活动</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </router-link>
         </div>
       </div>
@@ -78,8 +69,8 @@
           <p class="section-desc">多种房型满足不同需求，每一间都经过精心设计与布置</p>
         </div>
         <div class="rooms-grid">
-          <div v-for="room in store.rooms.slice(0, 3)" :key="room.id" class="room-card">
-            <div class="room-image">
+          <router-link v-for="room in store.rooms.slice(0, 3)" :key="room.id" to="/booking" class="room-item">
+            <div class="room-image-wrap">
               <img :src="room.image" :alt="room.name" />
               <div class="room-price">
                 <span class="price">¥{{ room.price }}</span>
@@ -96,9 +87,8 @@
               <div class="room-tags">
                 <span v-for="tag in room.tags" :key="tag" class="tag">{{ tag }}</span>
               </div>
-              <router-link to="/booking" class="book-btn">立即预订</router-link>
             </div>
-          </div>
+          </router-link>
         </div>
         <div class="section-more">
           <router-link to="/rooms" class="btn-outline">查看全部房型</router-link>
@@ -146,19 +136,15 @@
           <h2 class="section-title">近期活动与优惠</h2>
         </div>
         <div class="events-grid">
-          <div v-for="evt in store.events" :key="evt.id" class="event-card">
-            <div class="event-image">
+          <router-link v-for="evt in store.events" :key="evt.id" to="/events" class="event-item">
+            <div class="event-image-wrap">
               <img :src="evt.image" :alt="evt.title" />
               <span class="event-status" :class="evt.status">{{ evt.status }}</span>
             </div>
-            <div class="event-info">
-              <h3>{{ evt.title }}</h3>
-              <p class="event-date">{{ evt.date }}</p>
-              <p class="event-location">{{ evt.location }}</p>
-              <p class="event-desc">{{ evt.content }}</p>
-              <router-link to="/events" class="event-link">了解详情</router-link>
-            </div>
-          </div>
+            <h3>{{ evt.title }}</h3>
+            <p class="event-date">{{ evt.date }}</p>
+            <p class="event-desc">{{ evt.content }}</p>
+          </router-link>
         </div>
       </div>
     </section>
@@ -233,6 +219,11 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: kenburns 8s ease-out forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
 }
 .hero-overlay {
   position: absolute;
@@ -255,12 +246,14 @@ onUnmounted(() => {
   letter-spacing: 1px;
   margin-bottom: 24px;
   backdrop-filter: blur(4px);
+  animation: fadeUp 0.8s 0.1s both;
 }
 .hero-title {
   font-size: clamp(36px, 6vw, 64px);
   font-weight: 700;
   line-height: 1.15;
   margin-bottom: 20px;
+  animation: fadeUp 0.8s 0.3s both;
 }
 .hero-sub {
   display: block;
@@ -275,11 +268,23 @@ onUnmounted(() => {
   opacity: 0.8;
   margin-bottom: 32px;
   max-width: 520px;
+  animation: fadeUp 0.8s 0.5s both;
 }
 .hero-actions {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.7s both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .btn-primary {
   display: inline-flex;
@@ -332,53 +337,37 @@ onUnmounted(() => {
   font-size: 16px;
 }
 
-/* Quick Services */
-.quick-services {
-  padding: 80px 0;
+/* Quick Nav */
+.quick-nav {
+  padding: 40px 0;
   background: #f8f9fa;
 }
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
 }
-.service-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 36px 28px;
-  text-align: center;
-  transition: all 0.3s;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-}
-.service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
-}
-.service-icon {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 20px;
-  background: linear-gradient(135deg, #1a3a5c, #2d5a87);
-  color: #fff;
-  border-radius: 14px;
+.nav-link {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  padding: 16px 28px;
+  background: #fff;
+  color: #0f1f33;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s;
+  border: 1px solid #e5e5e5;
 }
-.service-icon svg {
-  width: 26px;
-  height: 26px;
+.nav-link:hover {
+  border-color: #0f1f33;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 31, 51, 0.08);
 }
-.service-card h3 {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: #1a1a1a;
-}
-.service-card p {
-  font-size: 14px;
-  color: #666;
-  line-height: 1.6;
+.nav-text {
+  font-size: 15px;
 }
 
 /* Section Header */
@@ -422,32 +411,27 @@ onUnmounted(() => {
 .rooms-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 32px;
 }
-.room-card {
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: all 0.3s;
+.room-item {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
-.room-card:hover {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
-  transform: translateY(-4px);
-}
-.room-image {
+.room-image-wrap {
   position: relative;
-  height: 220px;
+  border-radius: 12px;
   overflow: hidden;
+  margin-bottom: 16px;
 }
-.room-image img {
+.room-image-wrap img {
   width: 100%;
-  height: 100%;
+  height: 240px;
   object-fit: cover;
-  transition: transform 0.5s;
+  transition: transform 0.4s;
 }
-.room-card:hover .room-image img {
-  transform: scale(1.05);
+.room-item:hover .room-image-wrap img {
+  transform: scale(1.03);
 }
 .room-price {
   position: absolute;
@@ -456,34 +440,32 @@ onUnmounted(() => {
   background: rgba(0, 0, 0, 0.75);
   color: #fff;
   padding: 6px 14px;
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   align-items: baseline;
   gap: 8px;
 }
 .room-price .price {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
 }
 .room-price .original {
-  font-size: 13px;
+  font-size: 12px;
   text-decoration: line-through;
   opacity: 0.6;
-}
-.room-info {
-  padding: 20px;
 }
 .room-info h3 {
   font-size: 18px;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
+  color: #1a1a1a;
 }
 .room-meta {
   display: flex;
   gap: 12px;
   font-size: 13px;
   color: #666;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .room-meta span {
   position: relative;
@@ -494,30 +476,15 @@ onUnmounted(() => {
 }
 .room-tags {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
 }
 .tag {
-  padding: 4px 10px;
-  background: #f0f4f8;
-  color: #4a6582;
-  font-size: 12px;
-  border-radius: 4px;
-}
-.book-btn {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  background: #0f1f33;
-  color: #fff;
-  text-align: center;
-  border-radius: 8px;
-  font-weight: 500;
-  transition: background 0.3s;
-}
-.book-btn:hover {
-  background: #1a3a5c;
+  padding: 3px 8px;
+  background: #f5f5f5;
+  color: #555;
+  font-size: 11px;
+  border-radius: 3px;
 }
 
 /* Dining Preview */
@@ -586,27 +553,27 @@ onUnmounted(() => {
 .events-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 32px;
 }
-.event-card {
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: all 0.3s;
+.event-item {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
-.event-card:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-}
-.event-image {
+.event-image-wrap {
   position: relative;
-  height: 200px;
+  border-radius: 12px;
   overflow: hidden;
+  margin-bottom: 14px;
 }
-.event-image img {
+.event-image-wrap img {
   width: 100%;
-  height: 100%;
+  height: 200px;
   object-fit: cover;
+  transition: transform 0.4s;
+}
+.event-item:hover .event-image-wrap img {
+  transform: scale(1.03);
 }
 .event-status {
   position: absolute;
@@ -618,53 +585,37 @@ onUnmounted(() => {
   font-weight: 500;
 }
 .event-status.进行中 {
-  background: #e6f4ea;
-  color: #1e7e34;
+  background: rgba(30, 126, 52, 0.9);
+  color: #fff;
 }
 .event-status.即将开始 {
-  background: #fff3e0;
-  color: #e65100;
+  background: rgba(230, 81, 0, 0.9);
+  color: #fff;
 }
 .event-status.报名中 {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: rgba(21, 101, 192, 0.9);
+  color: #fff;
 }
-.event-info {
-  padding: 20px;
-}
-.event-info h3 {
+.event-item h3 {
   font-size: 17px;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
+  color: #1a1a1a;
 }
 .event-date {
   font-size: 13px;
   color: #1a3a5c;
   font-weight: 500;
-  margin-bottom: 4px;
-}
-.event-location {
-  font-size: 13px;
-  color: #888;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .event-desc {
   font-size: 14px;
   color: #666;
   line-height: 1.6;
-  margin-bottom: 14px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-.event-link {
-  font-size: 14px;
-  color: #1a3a5c;
-  font-weight: 500;
-}
-.event-link:hover {
-  text-decoration: underline;
 }
 
 /* Final CTA */
@@ -764,7 +715,6 @@ onUnmounted(() => {
 .carousel-arrow.next { right: 24px; }
 
 @media (max-width: 768px) {
-  .services-grid,
   .rooms-grid,
   .events-grid {
     grid-template-columns: 1fr;
@@ -781,6 +731,10 @@ onUnmounted(() => {
   }
   .dining-stats {
     gap: 24px;
+  }
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
   }
   .carousel-arrow { display: none; }
 }
